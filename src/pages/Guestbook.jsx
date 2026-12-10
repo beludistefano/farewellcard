@@ -1,29 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { TopBar, StatusMessage } from "../components/Layout";
 import Doodle from "../components/Doodle";
 import DownloadButton from "../components/DownloadButton";
 import { assetUrl, useFarewellData } from "../lib/data";
-import { hashString, pick, seededRandom } from "../lib/random";
+import { getNoteLook } from "../lib/noteLook";
 import { markDone } from "../lib/checklist";
-import { pdfFileName } from "../lib/print";
+import { pdfFileName } from "../lib/download";
 import { config } from "../config";
 import "../styles/guestbook.css";
 
 const MESSAGES_PER_PAGE = 6;
 const PAGE_COLORS = ["butter", "blush", "mint", "sky", "lilac", "peach"];
 const PAGE_PATTERNS = ["lined", "dotted", "grid", "lined", "plain"];
-
-const HANDWRITING = [
-  { family: '"Caveat", cursive', size: "1.75rem" },
-  { family: '"Kalam", cursive', size: "1.2rem" },
-  { family: '"Patrick Hand", cursive', size: "1.4rem" },
-  { family: '"Indie Flower", cursive', size: "1.35rem" },
-  { family: '"Gochi Hand", cursive', size: "1.4rem" },
-  { family: '"Shadows Into Light Two", cursive', size: "1.4rem" },
-];
-const INKS = ["#1d3b8f", "#1e2430", "#7a1f5c", "#0f6b5c", "#b23a2e", "#5a2ea6"];
-const DOODLES = ["heart", "star", "sparkle", "smile", null, null, null];
 
 function chunk(list, size) {
   const out = [];
@@ -35,32 +24,18 @@ const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 function SignatureNote({ entry }) {
   const [imageFailed, setImageFailed] = useState(false);
-
-  // Deterministic "personality" per note so the layout doesn't jump around.
-  const look = useMemo(() => {
-    const rand = seededRandom(hashString(`${entry.id}|${entry.owner}|${entry.value.slice(0, 24)}`));
-    const hand = pick(rand, HANDWRITING);
-    return {
-      hand,
-      ink: pick(rand, INKS),
-      rotate: (rand() * 4 - 2).toFixed(2),
-      tilt: (rand() * 8 - 4).toFixed(2),
-      indent: Math.round(rand() * 20),
-      doodle: pick(rand, DOODLES),
-    };
-  }, [entry]);
-
+  const look = useMemo(() => getNoteLook(entry), [entry]);
   const showImage = Boolean(entry.image) && !imageFailed;
 
   return (
     <article
       className="note"
       style={{
-        "--note-font": look.hand.family,
+        "--note-font": look.hand.css,
         "--note-size": look.hand.size,
         "--note-ink": look.ink,
-        "--note-rotate": `${look.rotate}deg`,
-        "--photo-tilt": `${look.tilt}deg`,
+        "--note-rotate": `${look.rotate.toFixed(2)}deg`,
+        "--photo-tilt": `${look.tilt.toFixed(2)}deg`,
         "--note-indent": `${look.indent}px`,
       }}
     >
@@ -93,13 +68,13 @@ export default function Guestbook() {
   const signers = new Set(messages.map((m) => m.owner.toLowerCase())).size;
   const hasMessages = status === "ready" && messages.length > 0;
 
-  const name = config.honoreeName;
-  const fileName = pdfFileName(name, "Guestbook");
-  const savedOn = new Date().toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const fileName = pdfFileName(config.honoreeName, "Guestbook");
+
+  // The PDF code (and its fonts) is only downloaded when the button is clicked.
+  const generatePdf = useCallback(async () => {
+    const { buildGuestbookPdf } = await import("../pdf/index.jsx");
+    return buildGuestbookPdf({ entries: data.entries, name: config.honoreeName });
+  }, [data]);
 
   // Mark the checklist item complete once the reader reaches the end.
   useEffect(() => {
@@ -123,28 +98,16 @@ export default function Guestbook() {
     <div className="guestbook">
       <TopBar label="Item 01 · Guestbook" />
 
-      {/* Screen header */}
-      <header className="guestbook__header no-print">
+      <header className="guestbook__header">
         <p className="eyebrow">Signed with love</p>
         <h1>Read your messages</h1>
         {hasMessages && (
           <>
             <p className="guestbook__intro">{plural(signers, "colleague")} signed your book. Take your time.</p>
-            <DownloadButton fileName={fileName} variant="ghost-light" hint={false} />
+            <DownloadButton fileName={fileName} generate={generatePdf} variant="ghost-light" />
           </>
         )}
       </header>
-
-      {/* PDF header */}
-      {hasMessages && (
-        <header className="print-header print-only">
-          <p className="print-header__kicker">Signed with love</p>
-          <h1 className="print-header__title">{name ? `${name}'s guestbook` : "Your guestbook"}</h1>
-          <p className="print-header__meta">
-            {plural(messages.length, "message")} from {plural(signers, "colleague")} · Saved {savedOn}
-          </p>
-        </header>
-      )}
 
       {status === "loading" && <StatusMessage>Opening the guestbook…</StatusMessage>}
       {status === "error" && (
@@ -179,12 +142,10 @@ export default function Guestbook() {
             ))}
           </div>
 
-          <footer ref={endRef} className="guestbook__end no-print">
+          <footer ref={endRef} className="guestbook__end">
             <p className="guestbook__end-title">The end… for now. 💌</p>
-            <p className="guestbook__end-text">
-              This site won't be online forever. Save a copy of your guestbook to keep.
-            </p>
-            <DownloadButton fileName={fileName} label="Save guestbook as PDF" />
+            <p className="guestbook__end-text">This site won't be online forever. Download your guestbook to keep.</p>
+            <DownloadButton fileName={fileName} generate={generatePdf} label="Download guestbook (PDF)" />
             <div className="guestbook__end-actions">
               <Link to="/review" className="btn btn--ghost-light">
                 See my final performance review →

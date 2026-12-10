@@ -480,7 +480,7 @@
 .keepsake .download {
   justify-items: start;
 }
-.keepsake .download__hint {
+.keepsake .download__status {
   text-align: left;
 }
 

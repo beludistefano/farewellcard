@@ -1,27 +1,33 @@
 import { useState } from "react";
-import { saveAsPdf } from "../lib/print";
+import { saveBlob } from "../lib/download";
 
+/**
+ * generate: async function that returns a PDF Blob.
+ */
 export default function DownloadButton({
   fileName,
-  label = "Save as PDF",
+  generate,
+  label = "Download PDF",
   variant = "primary", // "primary" | "ghost" | "ghost-light"
-  hint = true,
 }) {
-  const [busy, setBusy] = useState(false);
+  const [state, setState] = useState("idle"); // idle | busy | error
 
   const handleClick = async () => {
-    if (busy) return;
-    setBusy(true);
+    if (state === "busy") return;
+    setState("busy");
     try {
-      await saveAsPdf(fileName);
-    } finally {
-      setBusy(false);
+      const blob = await generate();
+      saveBlob(blob, fileName);
+      setState("idle");
+    } catch (err) {
+      console.error("PDF generation failed:", err);
+      setState("error");
     }
   };
 
   return (
-    <div className="download no-print">
-      <button type="button" className={`btn btn--${variant}`} onClick={handleClick} disabled={busy}>
+    <div className="download">
+      <button type="button" className={`btn btn--${variant}`} onClick={handleClick} disabled={state === "busy"}>
         <svg
           className="download__icon"
           viewBox="0 0 24 24"
@@ -34,14 +40,12 @@ export default function DownloadButton({
         >
           <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />
         </svg>
-        {busy ? "Preparing…" : label}
+        {state === "busy" ? "Creating PDF…" : label}
       </button>
-      {hint && (
-        <p className="download__hint">
-          Opens your browser's print dialog. Choose <strong>Save as PDF</strong> as the destination (and untick "Headers
-          and footers" for a cleaner file).
-        </p>
-      )}
+      <p className="download__status" role="status" aria-live="polite">
+        {state === "busy" && "Putting your pages together. This can take a few seconds."}
+        {state === "error" && "Something went wrong creating the PDF. Please try again."}
+      </p>
     </div>
   );
 }

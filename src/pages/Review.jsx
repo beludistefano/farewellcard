@@ -4,11 +4,10 @@ import { TopBar, StatusMessage } from "../components/Layout";
 import Avatar from "../components/Avatar";
 import Scribble from "../components/Scribble";
 import DownloadButton from "../components/DownloadButton";
-import PeerReviewDocument from "../components/PeerReviewDocument";
 import { useFarewellData } from "../lib/data";
 import { buildQuestions, QUESTION_COPY } from "../lib/quiz";
 import { getChecklist, markDone } from "../lib/checklist";
-import { pdfFileName } from "../lib/print";
+import { pdfFileName } from "../lib/download";
 import { config } from "../config";
 import "../styles/review.css";
 
@@ -140,7 +139,7 @@ function scoreNote(pct) {
   return "Guessing is a valid strategy. We still like you a lot.";
 }
 
-function Results({ score, total, name, fileName, onRestart }) {
+function Results({ score, total, name, fileName, generatePdf, onRestart }) {
   const titleRef = useRef(null);
   const pct = Math.round((score / total) * 100);
 
@@ -198,11 +197,11 @@ function Results({ score, total, name, fileName, onRestart }) {
         <div>
           <p className="keepsake__title">Keep a copy</p>
           <p className="keepsake__text">
-            This site won't be online forever. Save your full peer review: every award, skill and memory, with who said
-            what.
+            This site won't be online forever. Download your full peer review: every award, skill and memory, with who
+            said what.
           </p>
         </div>
-        <DownloadButton fileName={fileName} label="Save review as PDF" />
+        <DownloadButton fileName={fileName} generate={generatePdf} label="Download review (PDF)" />
       </div>
 
       <div className="results__actions">
@@ -231,6 +230,12 @@ export default function Review() {
   const nextRef = useRef(null);
 
   const fileName = pdfFileName(config.honoreeName, "Final Performance Review");
+
+  // The PDF code (and its fonts) is only downloaded when the button is clicked.
+  const generatePdf = useCallback(async () => {
+    const { buildReviewPdf } = await import("../pdf/index.jsx");
+    return buildReviewPdf({ entries: data.entries, name: config.honoreeName });
+  }, [data]);
 
   const startReview = useCallback(() => {
     if (!data) return;
@@ -295,7 +300,7 @@ export default function Review() {
         {completedBefore && !finished && (
           <div className="review__shortcut">
             <p>You've finished this review before. Want the full document (answers included)?</p>
-            <DownloadButton fileName={fileName} variant="ghost-light" hint={false} />
+            <DownloadButton fileName={fileName} generate={generatePdf} variant="ghost-light" />
           </div>
         )}
         <ProgressBar questions={questions} answers={answers} index={index} finished={finished} />
@@ -305,6 +310,7 @@ export default function Review() {
             total={total}
             name={config.honoreeName}
             fileName={fileName}
+            generatePdf={generatePdf}
             onRestart={handleRestart}
           />
         ) : (
@@ -327,12 +333,7 @@ export default function Review() {
   return (
     <div className="review-page">
       <TopBar label="Item 02 · Performance review" />
-
-      {/* Interactive quiz: screen only */}
-      <main className="review no-print">{content}</main>
-
-      {/* Peer review document: PDF only */}
-      {status === "ready" && <PeerReviewDocument entries={data.entries} name={config.honoreeName} />}
+      <main className="review">{content}</main>
     </div>
   );
 }

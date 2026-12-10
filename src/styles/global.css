@@ -189,11 +189,14 @@ button {
   width: 1.15em;
   height: 1.15em;
 }
-.download__hint {
+.download__status {
   max-width: 38ch;
   font-size: 0.85rem;
   text-align: center;
-  opacity: 0.8;
+  opacity: 0.85;
+}
+.download__status:empty {
+  display: none;
 }
 
 /* Status */

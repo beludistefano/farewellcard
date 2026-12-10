@@ -1,63 +1,102 @@
 [
   {
-    "owner": "Jane",
+    "owner": "Peter",
     "type": "message",
-    "value": "I honestly don't know who I'm going to send my 'quick question' messages to now. Thank you for always making time, even when it was never actually quick. You'll be missed more than you know!"
+    "value": "Linda, working with you has been an absolute pleasure! Thank you for helping me stay organized, gently pushing me to do my best, and especially for your efforts to help us get to know each other better with roses or donut questions. Your level of intelligence, organization, detail orientation, and work-ethic is inspiring and somehow you are able to manage all of us with grace and camaraderie. Your new workplace and co-workers are very lucky to have you."
   },
   {
-    "owner": "John",
-    "type": "message",
-    "value": "From our first chaotic sprint to the last retro — it's been a blast. Go crush it.",
-    "image": "https://picsum.photos/seed/teamday/600/450",
-    "imageAlt": "The team at last year's team day"
-  },
-  { "owner": "Peter", "type": "message", "value": "You made Mondays bearable.\nThat's a superpower. Stay in touch!" },
-  {
-    "owner": "Priya",
-    "type": "message",
-    "value": "Thank you for mentoring me through my first year. Half of what I know, I learned by watching you calmly handle complete disasters. 💛"
+    "owner": "Peter",
+    "type": "award",
+    "value": "Has their shit 100% together award"
   },
   {
-    "owner": "Marcus",
+    "owner": "Adoria",
     "type": "message",
-    "value": "Who's going to laugh at my terrible puns now?? Congrats on the new role — they're lucky to have you.",
-    "image": "https://picsum.photos/seed/offsite/600/450",
-    "imageAlt": "Team offsite photo"
+    "value": "Linda - When I started working for Hero, I was so nervous - but your reassurance and guidance while I was learning really helped me grow into the role, and helped me feel like such a welcomed and valuable member of the team. I will also always appreciate all the times you had my back with the client-who-shall-not-be-named. I hope we can continue to have random off-topic chats and exchange fitness tips, and I wish the best for you in your new job and in your life! <3"
   },
   {
-    "owner": "Sofia",
-    "type": "message",
-    "value": "Wishing you all the best. The Slack channel will be 40% less fun without you."
+    "owner": "Adoria",
+    "type": "award",
+    "value": "Best Freeze-frames - Every time Linda's video freezes on calls, the freezeframe we're left with is either a perfectly posed smile, or a paused deep-in-thought look."
   },
   {
-    "owner": "Liam",
-    "type": "message",
-    "value": "Thanks for always having my back in stakeholder meetings. Owe you a coffee. Or twelve."
+    "owner": "Adoria",
+    "type": "skill",
+    "value": "She can be both kind and friendly, as well as strong and firm when needed - this combination makes having her on your team in any conversation incredibly valuable, and I hope her new team realizes that!"
   },
   {
-    "owner": "Aisha",
+    "owner": "Lamar",
     "type": "message",
-    "value": "Go be brilliant somewhere new. But come back for the holiday party, please.",
-    "image": "https://picsum.photos/seed/party/600/450",
-    "imageAlt": "Holiday party"
+    "value": "Pce out, Linda! I genuinely admire your knowledge, intelligence, and communication skills. You've been such a pleasure to work with, and I've always appreciated how easy you make it to have a laugh and just be yourself around you. I'll definitely miss your occasional but entertaining use of short forms on Cliq 😂! In all seriousness, your ability to make people feel comfortable and understood is something special. I have no doubt you'll absolutely crush it in whatever comes next. Wishing you nothing but the best!"
   },
-
-  { "owner": "Jane", "type": "award", "value": "Best WFH Outfits!" },
-  { "owner": "Marcus", "type": "award", "value": "Most Likely to Unmute at the Perfect Moment" },
-  { "owner": "Sofia", "type": "award", "value": "Lifetime Achievement in Emoji Reactions" },
-  { "owner": "Aisha", "type": "award", "value": "Calmest Person During a Production Outage" },
-
-  { "owner": "John", "type": "skill", "value": "Stopping scope creep with a smile" },
-  { "owner": "Priya", "type": "skill", "value": "Turning a 60-minute meeting into a 15-minute one" },
-  { "owner": "Liam", "type": "skill", "value": "Explaining complicated things so they sound simple" },
-  { "owner": "Jane", "type": "skill", "value": "Knowing exactly where every document lives" },
-
-  { "owner": "Peter", "type": "memory", "value": "Last year's team day was super fun!" },
   {
-    "owner": "Sofia",
+    "owner": "Lamar",
+    "type": "award",
+    "value": "Most Likely to Start the Most NSFW Game Ever with Coworkers Award."
+  },
+  {
+    "owner": "Lamar",
+    "type": "skill",
+    "value": "Her ability to make you feel comfortable/understood is unmatched."
+  },
+  {
+    "owner": "Len",
+    "type": "message",
+    "value": "Linda - thank you for your dedication to our team, holding things together, keeping the tough clients calm, being a strategic thinker and contributor to how we work and going above and beyond.  Praying that God blesses what's next for you and your family"
+  },
+  {
+    "owner": "Len",
+    "type": "award",
+    "value": "The Air Traffic Controller / Client Whisperer Award - for keeping client projects in the air and calming clients down and getting what's needed out of the chaos"
+  },
+  {
+    "owner": "Len",
     "type": "memory",
-    "value": "The time the fire alarm went off mid-demo and you just kept presenting in the parking lot."
+    "value": "I'll always remember doing The Ride and working with the Chamber Plan folks together, learned so much and have been able to trust you with something and know it'll happen"
   },
-  { "owner": "Marcus", "type": "memory", "value": "Our 2am launch night with cold pizza and way too much confidence." },
-  { "owner": "Aisha", "type": "memory", "value": "When you brought homemade cookies to every single retro for a year." }
+  {
+    "owner": "Kris",
+    "type": "message",
+    "value": " Thank you so much for your help and support! It's been a crazy couple of years and you've been a big help with keeping everything together- we're all going to miss you for sure. I wish you nothing but the best for what's ahead!"
+  },
+  {
+    "owner": "Kris",
+    "type": "award",
+    "value": "Best manager award (tied with Diona) for sure. We've been running a tight ship in no small part thanks to her."
+  },
+  {
+    "owner": "Kris",
+    "type": "memory",
+    "value": "I'm going to miss the casual banter and some of the random activities (like Roses & Thorns) for sure. Linda has always encouraged me to approach situations from a different perspective and I'll always remember that too."
+  },
+  {
+    "owner": "Noor",
+    "type": "message",
+    "value": ""
+  },
+  {
+    "owner": "Noor",
+    "type": "",
+    "value": ""
+  },
+  {
+    "owner": "Noor",
+    "type": "",
+    "value": ""
+  },
+  {
+    "owner": "Belen",
+    "type": "message",
+    "value": ""
+  },
+  {
+    "owner": "Belen",
+    "type": "award",
+    "value": "Best WFH outfit - I rock the homeless look and she's always a DIVA"
+  },
+  {
+    "owner": "Belen",
+    "type": "skill",
+    "value": "Understanding(ish) but still criticizing Chilean Spanish with me"
+  }
 ]
